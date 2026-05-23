@@ -44,10 +44,21 @@
       var waText = v === 'boost'
         ? 'I+would+like+to+book+a+Reiki+session.'
         : 'Hi%2C+I%27m+interested+in+a+Reiki+session.';
+      var src = (function () {
+        var p = new URLSearchParams(window.location.search);
+        if (p.get('utm_source')) return p.get('utm_source');
+        if (p.get('gclid'))      return 'google-ads';
+        var ref = document.referrer;
+        if (!ref)                return 'direct';
+        if (/google\./.test(ref))              return 'google-organic';
+        if (/facebook\.|instagram\./.test(ref)) return 'social';
+        try { return new URL(ref).hostname; } catch (e) { return 'unknown'; }
+      })();
       document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('a[href*="wa.me"]').forEach(function (a) {
           a.href = a.href.replace(/text=[^&]*/, 'text=' + waText);
           a.setAttribute('data-umami-event-variant', v);
+          a.setAttribute('data-umami-event-source', src);
         });
       });
       function trackExposure() {
