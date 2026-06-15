@@ -1700,6 +1700,12 @@ mountKiTweaks();
 
 <script>
   // ── Google Ads conversion: fire on every WhatsApp click ──
+  // NOTE: Enhanced Conversions is intentionally LEFT OFF for this conversion action.
+  // This page is a WhatsApp-click funnel and collects no first-party user data
+  // (no forms; the wa.me links use the business number, not the visitor's), so there
+  // is no email/phone/name to pass to gtag('set','user_data', …). Do not add an empty
+  // user_data call to silence the Google Ads warning — disable Enhanced Conversions on
+  // the conversion action instead. See docs/google-ads-enhanced-conversions.md.
   document.querySelectorAll('a[href*="wa.me"]').forEach(function(a) {
     a.addEventListener('click', function() {
       if (typeof gtag === 'function') {
